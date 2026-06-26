@@ -1,0 +1,30 @@
+{
+  "framework": "testng",
+  "tests": [
+    {
+      "name": "payment.integration.shouldProcessVisaPayment",
+      "status": "passed",
+      "duration_ms": 842
+    },
+    {
+      "name": "payment.integration.shouldProcessMastercardPayment",
+      "status": "failed",
+      "duration_ms": 5100,
+      "message": "Intermittent gateway timeout after 3 retries",
+      "stack_trace": "GatewayTimeoutError: upstream service did not respond within 5000ms\n  at PaymentClient.charge (/src/payment/client.ts:88:13)\n  at processPayment (/tests/payment/integration.spec.ts:54:7)"
+    },
+    {
+      "name": "payment.integration.shouldHandleDeclinedCard",
+      "status": "failed",
+      "duration_ms": 1200,
+      "message": "Expected decline code 05 but received 00",
+      "stack_trace": "AssertionError: expected '00' to equal '05'\n  at Context.&lt;anonymous&gt; (/tests/payment/integration.spec.ts:72:18)"
+    },
+    {
+      "name": "payment.integration.shouldRetryOnTransientFailure",
+      "status": "skipped",
+      "duration_ms": 0,
+      "message": "Skipped pending sandbox credentials"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="LoginSuite" tests="4" failures="2" skipped="0" time="12.4">
+  <testcase classname="auth.login" name="should login with valid credentials on Firefox" time="1.2"/>
+  <testcase classname="auth.login" name="should login with valid credentials on Chrome" time="3.8">
+    <failure message="Timeout waiting for selector #login-button">
+      TimeoutError: Waiting for selector `#login-button` failed: timeout 30000ms exceeded
+        at ChromeDriver.waitForSelector (/tests/auth/login.spec.ts:42:11)
+        at loginFlow (/tests/auth/login.spec.ts:18:5)
+    </failure>
+  </testcase>
+  <testcase classname="auth.login" name="should reject invalid password on Chrome" time="2.1">
+    <failure message="Expected redirect to /dashboard but stayed on /login">
+      AssertionError: expected '/login' to equal '/dashboard'
+        at Context.&lt;anonymous&gt; (/tests/auth/login.spec.ts:67:22)
+    </failure>
+  </testcase>
+  <testcase classname="auth.login" name="should show MFA prompt when enabled" time="1.9"/>
+</testsuite>
